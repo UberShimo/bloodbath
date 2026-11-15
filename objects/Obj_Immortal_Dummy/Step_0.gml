@@ -7,7 +7,7 @@ if(action == noone){
 	HP = max_HP;
 	if(!reset_combo){
 		reset_combo = true;
-		jump_pressed = true;
+		jump_pressed = buffer_duration;
 		
 		// Achievement check variables!!!
 		katana_has_used_clone = false;

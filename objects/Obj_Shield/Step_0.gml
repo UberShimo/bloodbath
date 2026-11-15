@@ -7,7 +7,7 @@ if(instance_exists(Parent_Shield_Pose)){
 	for(i = 0; i < instance_number(Parent_Shield_Pose); i++){
 		pose = instance_find(Parent_Shield_Pose, i);
 		dist = distance_to_point(pose.x, pose.y);
-		if(dist < shortest_dist && pose.index == index && pose.is_targetable){
+		if(dist < shortest_dist && pose.is_targetable){
 			shortest_dist = dist;
 			targeted_pose = pose;
 		}
@@ -73,6 +73,7 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 			sprite_index = Spr_Shield_Pose_Dash_startup;
 			image_index = 0;
 			action_alarm = startup_frames_pose_dash;
+			targeted_pose.projectile_duration += startup_frames_pose_dash; // For safety so pose wont dissapear before dashing.
 		}
 		else{
 			meter_shake = meter_shake_amount;

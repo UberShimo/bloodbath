@@ -9,3 +9,5 @@ h_launch = 4;
 v_launch = -4;
 
 is_sticky = true;
+
+swing_sound = Snd_Light_Swing;

@@ -16,11 +16,7 @@ else if(is_holding_ball){
 }
 
 // Weight manipulation
-if(action == "Stunned"){
-	is_holding_ball = false;
-	ball.cant_hurt_alarm = 12; // Ball should not hurt when you get hit ._.
-}
-else{
+if(action == noone){
 	if(is_holding_ball){
 		weight = global.heavy_weight;
 	}
@@ -28,7 +24,6 @@ else{
 		weight = global.light_weight;
 	}
 }
-
 
 // ACTION!
 // Many checks...
@@ -38,18 +33,19 @@ if(meter_hold && meter >= 10 && light_attack_pressed && !is_holding_ball){
 	ball.h_velocity = 0;
 	ball.v_velocity = 0;
 	ball.weight = 0;
-	ball.reset_physics_alarm = 60; // 1 sec
+	ball.reset_physics_alarm = 90; // 1.5 sec
 	ball.is_returning = false;
 	
 	spawn_effect(ball.x, ball.y, 1, Eff_Ring, 1, 0.1, c_lime, 1, 1, -0.02);
 	
 	reset_buffers();
 }
-else if(meter_hold && meter >= 50 && medium_attack_pressed){
-	meter -= 50;
+else if(meter_hold && meter >= 40 && medium_attack_pressed){
+	meter -= 40;
 	recaller = instance_create_depth(ball.x, ball.y, ball.depth-1, Obj_Ball_Meter_Recaller);
 	recaller.initiate(self)
 	recaller.ball = ball;
+	ball.recaller = recaller;
 	reset_buffers();
 }
 
@@ -131,7 +127,6 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 				image_xscale = -object_scale;
 			}
 			action = "Whip";
-			is_unstable = true;
 			
 			sprite_index = Spr_Baller_Whip_startup;
 			image_index = 0;
@@ -201,6 +196,12 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 				}
 				// Pull ball
 				else if(!ball.is_returning){
+					if(x < ball.x){
+						image_xscale = object_scale;
+					}
+					else{
+						image_xscale = -object_scale;
+					}
 					action = "Pull";
 					// Lift if falling
 					if(v_velocity > -3){
@@ -238,6 +239,12 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 				}
 				// Pull ball
 				else if(!ball.is_returning){
+					if(x < ball.x){
+						image_xscale = object_scale;
+					}
+					else{
+						image_xscale = -object_scale;
+					}
 					action = "Pull";
 					ball.h_velocity = 0;
 					ball.v_velocity = -4;
@@ -300,7 +307,8 @@ if(action == "Balldash" && action_alarm <= 0){
 
 // Ball Whack Attack
 if(action == "Ball Whack Attack"){
-	whack_image_angle -= whack_rotation_speed;
+	whack_velocity += whack_acceleration*logic_time;
+	whack_image_angle -= whack_rotation_speed*whack_velocity*logic_time;
 	image_angle = whack_image_angle*image_xscale;
 	
 	dir = point_direction(x, y, ball.x, ball.y);
@@ -312,6 +320,7 @@ if(action == "Ball Whack Attack"){
 		action = "Stunned";
 		recover_alarm = whack_self_stun;
 		reset_physics();
+		ball.weight = ball.original_weight;
 		
 		// Bump ball on ground
 		if(position_meeting(ball.x, ball.y+12*ball.image_yscale, Parent_Collision)){
@@ -326,8 +335,8 @@ if(action == "Ball Whack Attack"){
 		}
 		// Bump ball in air
 		else{
-			ball.h_velocity = h_velocity;
-			ball.v_velocity = v_velocity;
+			ball.h_velocity = h_velocity*0.5;
+			ball.v_velocity = v_velocity*0.5;
 		}
 		h_velocity *= -whack_bounce_off;
 		v_velocity *= -whack_bounce_off;
@@ -335,7 +344,7 @@ if(action == "Ball Whack Attack"){
 		audio_play_sound(whack_bump_sound, 0, false);
 		
 	}
-	// Bump opponent
+	// Bump terrain
 	else if(place_meeting(x+h_velocity, y+v_velocity, Parent_Collision)){
 		action = "Stunned";
 		recover_alarm = whack_self_stun;
@@ -349,14 +358,14 @@ if(action == "Ball Whack Attack"){
 		spawn_effect(x, y, 1, Eff_Ring, 1, 0.1, c_white, 0.1, 0.1, 0.2);
 		audio_play_sound(whack_bump_sound, 0, false);
 	}
-	// Bump terrain
+	// Bump opponent
 	else if(place_meeting(x+h_velocity, y+v_velocity, Parent_Character)){
 		action = "Stunned";
 		recover_alarm = whack_self_stun;
 		reset_physics();
 		char = instance_place(x+h_velocity, y+v_velocity, Parent_Character);
-		char.h_velocity = h_velocity;
-		char.v_velocity = v_velocity;
+		char.h_velocity = h_velocity*0.5;
+		char.v_velocity = v_velocity*0.5;
 		h_velocity *= -whack_bounce_off;
 		v_velocity *= -whack_bounce_off;
 		spawn_effect(x, y, 1, Eff_Ring, 1, 0.1, c_white, 0.1, 0.1, 0.2);

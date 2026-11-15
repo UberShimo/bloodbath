@@ -2,7 +2,7 @@ hitbox = Obj_Claws_Dive_hitbox;
 
 event_inherited();
 
-startup = generate_sprite_frames(Spr_Claws_Dive_startup)*2;
+startup = generate_sprite_frames(Spr_Claws_Dive_startup)*3;
 recovery = generate_sprite_frames(Spr_Claws_Dive_recovery);
 air_ok = false;
 air_only = true;

@@ -10,7 +10,7 @@ text = "Hold RB to channel meter!\n"+
 "METER DASH is\n"+
 "INVINCIBLE!\n"+
 "METER DASH NOW!!!";
-text_scale = 0.6;
+text_scale = 0.7;
 
 alarm[0] = 120;
 

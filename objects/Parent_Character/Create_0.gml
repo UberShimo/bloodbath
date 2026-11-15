@@ -748,3 +748,7 @@ ground_check = function(){
 	return collision_rectangle(x-character_width/2, y+character_height/2-1, x+character_width/2, y+character_height/2+1, Parent_Collision, false, false) // Slim rectangle check at feet
 	|| (!(platdrop_hold && action == noone) && v_velocity >= 0 && collision_rectangle(x-character_width/2, y+character_height/2-1, x+character_width/2, y+character_height/2+1, Obj_Platform, false, false)); // Slim rectangle check at feet
 }
+
+extra_hurt_logic = function(attack){
+	// Does something extra happen when you get hit???
+}

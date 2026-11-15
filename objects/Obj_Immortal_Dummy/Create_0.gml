@@ -3,7 +3,7 @@ event_inherited();
 index = -2; // So it can be hit by index -1 shit also.
 
 // Stats
-jump_power = 11;
+jump_power = 10;
 mini_jump_power = 0.6; // % based
 extra_jump_strength = 1; // % based
 

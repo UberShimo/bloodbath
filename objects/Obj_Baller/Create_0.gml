@@ -38,7 +38,7 @@ extra_jumps_left = extra_jumps;
 jump_control = 2;
 weight = global.light_weight;
 max_fall_speed = 16;
-character_width = 24;
+character_width = 32;
 character_height = global.short_height;
 // Original stats
 original_grip = grip;
@@ -80,11 +80,13 @@ recovery_frames_ULTRA = generate_sprite_frames(Spr_Baller_ULTRA_recovery);
 // Baller related
 move_list = Baller_Move_List;
 is_holding_ball = true;
-whack_velocity = 9;
-whack_rotation_speed = 30;
+whack_start_velocity = 1;
+whack_velocity = 0;
+whack_acceleration = 1;
+whack_rotation_speed = 4;
 whack_image_angle = 0;
 whack_self_stun = 30;
-whack_bounce_off = 0.5; // % based
+whack_bounce_off = 0.25; // % based
 whack_bump_sound = Snd_Plopp;
 ball = instance_create_depth(x, y, depth-1, Obj_Baller_Ball);
 ball.initiate(self);
@@ -217,6 +219,11 @@ action_trigger = function(){
 			ball.v_velocity = -8;
 		}
 		
+		if(!heavy_attack_hold){
+			ball.h_velocity *= 0.8;
+			ball.v_velocity *= 0.8;
+		}
+		
 		sprite_index = Spr_Baller_5S_recovery;
 		image_index = 0;
 		recover_alarm = recovery_frames_5S;
@@ -224,6 +231,16 @@ action_trigger = function(){
 	// Special moves
 	else if(action == "Pull"){
 		ball.is_returning = true;
+		
+		if(grounded){
+			h_velocity = -5*image_xscale;
+		}
+		else{
+			spd = 3;
+			dir = point_direction(x, y, ball.x, ball.y);
+			h_velocity += lengthdir_x(spd, dir);
+			v_velocity += lengthdir_y(spd, dir);
+		}
 		
 		sprite_index = Spr_Baller_Ballpull_recovery;
 		image_index = 0;
@@ -277,6 +294,7 @@ action_trigger = function(){
 	}
 	else if(action == "Ball Whack Attack Start"){
 		action = "Ball Whack Attack";
+		whack_velocity = whack_start_velocity;
 
 		sprite_index = Spr_Baller_Whack_recovery;
 		image_index = 0;
@@ -296,4 +314,11 @@ action_trigger = function(){
 	else{
 		action = noone;
 	}
+}
+
+extra_hurt_logic = function(attack){
+	is_holding_ball = false;
+	ball.weight = ball.original_weight;
+	ball.shake_amount = 0;
+	ball.cant_hurt_alarm = 12; // Enemy should not get hit by ball when attacking you
 }

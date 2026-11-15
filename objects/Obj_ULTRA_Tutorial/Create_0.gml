@@ -6,4 +6,4 @@ text = "With 100% meter you can do ULTRA MOVE!\n"+
 "RB + B:     ULTRA MOVE!\n"+
 +"\n"+
 "Now do your ULTRA MOVE!!";
-text_scale = 0.6;
+text_scale = 0.7;

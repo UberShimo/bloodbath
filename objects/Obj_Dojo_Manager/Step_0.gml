@@ -42,11 +42,9 @@ if(global.dojo_level == 0){
 	// Toggle Dummy attacking
 	if(student.medium_attack_hold && student.select_hold && !toggle_attack_pressed){
 		toggle_attack_pressed = true;
-		dummy.is_jumping = false;
 	
 		if(dummy.is_dumbly_attacking){
 			dummy.is_dumbly_attacking = false;
-			dummy.alarm[11] = 0;
 		}
 		else{
 			dummy.is_dumbly_attacking = true;
@@ -74,11 +72,9 @@ if(global.dojo_level == 0){
 	// Toggle Dummy jumping
 	if(student.jump_hold && student.select_hold && !toggle_jump_pressed){
 		toggle_jump_pressed = true;
-		dummy.is_dumbly_attacking = false;
 	
 		if(dummy.is_jumping){
 			dummy.is_jumping = false;
-			dummy.alarm[11] = 0;
 		}
 		else{
 			dummy.is_jumping = true;

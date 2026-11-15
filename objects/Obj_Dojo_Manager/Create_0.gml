@@ -21,7 +21,7 @@ check_for_winner = function(){
 	}
 }
 
-controller_x = 64;
+controller_x = 80;
 controller_y = 0;
 
 // Need short delay so stuff can be initiated

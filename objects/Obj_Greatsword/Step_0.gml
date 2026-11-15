@@ -173,7 +173,8 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 				image_xscale = -object_scale;
 			}
 			action = "Sword Dunk";
-			h_velocity = 5*image_xscale;
+			shake_amount = launcher_shake_amount;
+			h_velocity += 3*image_xscale;
 			grip = 0.2;
 			sprite_index = Spr_Greatsword_Sword_Dunk_startup;
 			image_index = 0;

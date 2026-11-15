@@ -38,7 +38,7 @@ extra_jumps_left = extra_jumps;
 jump_control = 2;
 weight = global.standard_weight;
 max_fall_speed = 16;
-character_width = 24;
+character_width = 40; // Actually a bit wider than usual!
 character_height = global.standard_height;
 // Original stats
 original_grip = grip;
@@ -68,12 +68,12 @@ startup_frames_roar = generate_sprite_frames(Spr_Boomhand_Roar_startup);
 recovery_frames_roar = generate_sprite_frames(Spr_Boomhand_Roar_recovery);
 startup_frames_shockwave_punch = generate_sprite_frames(Spr_Boomhand_Shockwave_Punch_startup);
 recovery_frames_shockwave_punch = generate_sprite_frames(Spr_Boomhand_Shockwave_Punch_recovery);
-startup_frames_groundsmash = generate_sprite_frames(Spr_Boomhand_Groundsmash_startup);
-recovery_frames_groundsmash = generate_sprite_frames(Spr_Boomhand_Groundsmash_recovery);
 startup_frames_backstepBOOM = generate_sprite_frames(Spr_Boomhand_BackstepBOOM_startup);
 recovery_frames_backstepBOOM = generate_sprite_frames(Spr_Boomhand_BackstepBOOM_recovery);
 startup_frames_fistdive = generate_sprite_frames(Spr_Boomhand_Fistdive_startup);
 recovery_frames_fistdive = generate_sprite_frames(Spr_Boomhand_Fistdive_recovery);
+startup_frames_groundsmash = generate_sprite_frames(Spr_Boomhand_Groundsmash_startup);
+recovery_frames_groundsmash = generate_sprite_frames(Spr_Boomhand_Groundsmash_recovery);
 startup_frames_burrow = generate_sprite_frames(Spr_Boomhand_Burrow_startup);
 recovery_frames_burrow = generate_sprite_frames(Spr_Boomhand_Burrow_recovery);
 startup_frames_elbow = generate_sprite_frames(Spr_Boomhand_Elbow_startup);
@@ -208,17 +208,6 @@ action_trigger = function(){
 		image_index = 0;
 		recover_alarm = recovery_frames_shockwave_punch;
 	}
-	else if(action == "Groundsmash"){
-		attack = instance_create_depth(x, y, 0, Obj_Boomhand_Groundsmash_hitbox);
-		attack.initiate(self);
-		
-		h_velocity = 0;
-		v_velocity = 20;
-		
-		sprite_index = Spr_Boomhand_Groundsmash_recovery;
-		image_index = 0;
-		recover_alarm = recovery_frames_groundsmash;
-	}
 	else if(action == "BackstepBOOM"){
 		attack = instance_create_depth(x, y, 0, Obj_Boomhand_BackstepBOOM_hitbox);
 		attack.initiate(self);
@@ -243,10 +232,22 @@ action_trigger = function(){
 		image_index = 0;
 		recover_alarm = recovery_frames_fistdive;
 	}
+	else if(action == "Groundsmash"){
+		attack = instance_create_depth(x, y, 0, Obj_Boomhand_Groundsmash_hitbox);
+		attack.initiate(self);
+		
+		h_velocity = 0;
+		v_velocity = 20;
+		
+		sprite_index = Spr_Boomhand_Groundsmash_recovery;
+		image_index = 0;
+		recover_alarm = recovery_frames_groundsmash;
+	}
 	else if(action == "Burrow"){
-		// Change sprite for sake of collision checking with blink_h();
+		// Change sprite first for sake of collision checking with blink_h();
 		// Otherwise you will teleport behind opponent since your sprite basically dont exist right now... 
-		sprite_index = stand_spr;
+		sprite_index = Spr_Boomhand_Burrow_recovery;
+		image_index = 0;
 		
 		unborrow_distance = 112;
 		blink_h(unborrow_distance*image_xscale, false);
@@ -261,8 +262,6 @@ action_trigger = function(){
 		h_velocity = 2*image_xscale;
 		v_velocity = -8;
 		
-		sprite_index = Spr_Boomhand_Burrow_recovery;
-		image_index = 0;
 		recover_alarm = recovery_frames_burrow;
 	}
 	// Meter moves

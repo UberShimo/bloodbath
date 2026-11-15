@@ -5,6 +5,6 @@ text = "When hitting most attacks you can cancel\n"+
 "Use cancels to do a combo!\n\n\n\n"+
 "Cancels are limited.\n"+
 "Hold RT to prevent cancels.\n";
-text_scale = 0.6;
+text_scale = 0.7;
 
 Obj_Dojo_Manager.student.cancels = Obj_Dojo_Manager.student.max_cancels;

@@ -292,6 +292,7 @@ action_trigger = function(){
 		}
 		// last but not least
 		if(targeted_pose != noone){
+			targeted_pose.index = index; // In case you dash through opponent pose.
 			targeted_pose.activate();
 		}
 	}

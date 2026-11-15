@@ -3,7 +3,7 @@
   "resourceVersion": "1.0",
   "name": "Spr_Zombie_ULTRA_R1_recovery",
   "bbox_bottom": 96,
-  "bbox_left": 50,
+  "bbox_left": 56,
   "bbox_right": 71,
   "bbox_top": 35,
   "bboxMode": 2,

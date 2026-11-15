@@ -33,7 +33,7 @@ if(is_controllable){
 		medium_attack_pressed = buffer_duration;
 	}
 	// Headbutt / Whack attack
-	else if(rng < 0.5){ // 15%
+	else if(rng < 0.4){ // 5%
 		if(image_xscale > 0){
 			down_right_pressed = buffer_duration;
 		}

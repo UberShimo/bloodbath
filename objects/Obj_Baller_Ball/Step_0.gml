@@ -9,33 +9,33 @@ if(is_returning){
 
 vel = get_velocity();
 // Hurting ball
-if(vel > 3 && cant_hurt_alarm <= 0){
+if(vel > 1 && cant_hurt_alarm <= 0){
+	is_active = true;
+	index = spawner.index;
+	damage = vel*1.2;
+	if(is_returning){
+		damage *= 0.5;
+	}
+	
 	// Slow the ball down
 	if(vel > max_velocity){
 		dir = point_direction(0, 0, h_velocity, v_velocity);
 		h_velocity = lengthdir_x(max_velocity, dir);
 		v_velocity = lengthdir_y(max_velocity, dir);
 	}
-	// Spawn da hitbox
-	if(existing_hitbox == noone){
-		existing_hitbox = instance_create_depth(x, y, depth, Obj_Baller_Ball_hitbox);
-		existing_hitbox.ball = self;
-		existing_hitbox.initiate(spawner);
-	}
 	// Make proper stats
-	existing_hitbox.hit_push = abs(h_velocity/2);
-	existing_hitbox.h_launch = abs(h_velocity/2);
-	existing_hitbox.v_launch = v_velocity/2;
+	hit_push = abs(h_velocity/2);
+	h_launch = abs(h_velocity/2);
+	v_launch = v_velocity/2;
 	
 	// Create effect
-	instance_create_depth(x, y, depth, Eff_Baller_Ball);
-}
-// Harmless ball
-else{
-	if(existing_hitbox != noone){
-		instance_destroy(existing_hitbox);
-		existing_hitbox = noone;
+	if(effect_counter >= 1){
+		instance_create_depth(x, y, depth, Eff_Baller_Ball);
 	}
+}
+// Harmless ball. Lets create a new one so it can hurt again!
+else if(is_active){
+	replace_ball();
 }
 
 // Cant hurt alarm
@@ -70,5 +70,5 @@ if(!instance_exists(spawner)){
 
 // Rotate ball
 if(!is_returning){
-	image_angle += -h_velocity*0.5;
+	image_angle += -h_velocity*0.5*logic_time;
 }

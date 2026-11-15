@@ -9,10 +9,12 @@ if(exit_count > 0){
 
 // Change controls menu
 if(is_changing_controls){
+	pp_width = player_preview.sprite_width;
+	pp_height = player_preview.sprite_height;
 	// Draw black BG
-	pp_width = player_preview.sprite_width*player_preview.image_xscale;
-	pp_height = player_preview.sprite_height*player_preview.image_yscale;
-	draw_sprite_ext(Spr_Pixel, 0, player_preview.x-pp_width/2, player_preview.y-pp_height/2, pp_width*1.2, pp_height, 0, c_black, 1);
+	BG_width = 160;
+	BG_height = 128;
+	draw_sprite_ext(Spr_Pixel, 0, player_preview.x-pp_width/2, player_preview.y-BG_height/2, BG_width, BG_height, 0, c_black, 1);
 	
 	x_draw = player_preview.x - pp_width/2 + control_text_x;
 	y_draw = player_preview.y -6*image_yscale;

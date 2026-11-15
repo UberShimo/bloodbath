@@ -63,7 +63,7 @@ control_text_list = [ // [menu text, key to binding]
 	["Down:", "down"],
 	["Jump:", "jump"],
 	["Dash:", "dash"],
-	["Charge meter:", "meter"],
+	["Channel meter:", "meter"],
 	["Light attack:", "light attack"],
 	["Medium attack:", "medium attack"],
 	["Heavy attack:", "heavy attack"],

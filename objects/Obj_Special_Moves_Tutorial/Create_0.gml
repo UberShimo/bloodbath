@@ -3,7 +3,7 @@ event_inherited();
 text = "All characters have special moves.\n"+
 "Some are performed with\n"+
 "a input sequence.";
-text_scale = 0.6;
+text_scale = 0.7;
 
 bonus_text = "";
 button_spr = Spr_L;

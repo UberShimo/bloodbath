@@ -219,6 +219,7 @@ Star head and 2 shotels. Shoulder pads with mini scarfs hanging from them ROBIN{
 	2S: Roll forward then kick yourself upwards back on your feet! Slightly faster launcher that normal.
 	
 	/ Half moons can be jumped on with A to perform a free extra jump!
+	vv: Fast fall
 	v>F/L/S: Lob out a spinning half moon that falls slowly input decide distance thrown away.
 	
 	RB+Y: Call down moonlight shrinking opponents.

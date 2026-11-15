@@ -9,6 +9,6 @@ button_input = Spr_M_M;
 image = Spr_Baller_Ball;
 extra_image = Spr_Baller_Ball_Meter_Recall;
 frame = 0;
-meter_cost = 50;
+meter_cost = 40;
 
 is_final = true;

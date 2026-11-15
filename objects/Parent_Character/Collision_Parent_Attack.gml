@@ -166,4 +166,8 @@ if(legit_hit_check){
 	#endregion
 	
 	ds_list_add(hitbox_list, other);
+	
+	if(action == "Stunned"){ // You actually got smacked and hurt...
+		extra_hurt_logic(other);
+	}
 }

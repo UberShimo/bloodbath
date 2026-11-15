@@ -67,7 +67,7 @@ recovery_frames_8S = generate_sprite_frames(Spr_Claws_8S_recovery);
 startup_frames_skyring = generate_sprite_frames(Spr_Claws_Skyring_startup);
 recovery_frames_skyring = generate_sprite_frames(Spr_Claws_Skyring_recovery);
 startup_frames_dive = generate_sprite_frames(Spr_Claws_Dive_startup);
-startup_frames_forced_dive = generate_sprite_frames(Spr_Claws_Dive_startup)*2;
+startup_frames_forced_dive = generate_sprite_frames(Spr_Claws_Dive_startup)*3;
 recovery_frames_dive = generate_sprite_frames(Spr_Claws_Dive_recovery);
 startup_frames_penguin = generate_sprite_frames(Spr_Claws_Penguin_startup);
 recovery_frames_penguin = generate_sprite_frames(Spr_Claws_Penguin_recovery);
@@ -246,6 +246,7 @@ action_trigger = function(){
 		
 		h_velocity = 8*image_xscale;
 		grip = 0.15;
+		is_collidable = false;
 		
 		sprite_index = Spr_Claws_Penguin_recovery;
 		image_index = 0;

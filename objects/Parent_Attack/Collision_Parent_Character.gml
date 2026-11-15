@@ -7,7 +7,7 @@ if(other.index != index && !is_projectile && !is_final && is_initiated_by_charac
 		spawner.dash_pressed = 0; // Reset buffer so you wont try to parry when landing
 	}
 	// Reset input timer for CPU
-	if(other.is_CPU){
+	if(other.is_CPU && room != Dojo_Place){ // Dummy in Dojo does not know combos n stuff :) Cuz it fucks up his linear behaving.
 		other.alarm[11] = 4;
 	}
 }
