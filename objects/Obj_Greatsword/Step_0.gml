@@ -20,17 +20,18 @@ if(action_button_pressed() && (action == noone || check_for_cancel())){
 		if(meter >= 100 && grounded && heavy_attack_pressed){
 			action = "ULTRA";
 			meter -= 50;
-			ULTRA_hold_timer = ULTRA_hold_max;
+			ULTRA_hold_charge = 0;
 			is_holding_ULTRA = false;
+			is_initiating_ULTRA = true;
 			
 			sprite_index = Spr_Greatsword_ULTRA_startup;
 			image_index = 0;
 			global.game_time = 0.25;
-			action_alarm = startup_frames_ULTRA-2; // -2 makes it look correct
+			action_alarm = startup_frames_ULTRA-1; // -1 needed to make animation not snap back to frame 0 for some reason...
 			Obj_Match_Manager.global_time_reset_alarm = action_alarm*4;
 		}
-		else if(meter >= 20 && medium_attack_pressed && grounded){
-			meter -= 20;
+		else if(meter >= 15 && medium_attack_pressed && grounded){
+			meter -= 15;
 			action = "Wavekick";
 			sprite_index = Spr_Greatsword_Wavekick_startup;
 			image_index = 0;
@@ -260,10 +261,12 @@ else if(action == "Ocean"){
 	reset_buffers();
 }
 
-if(action == "ULTRA Hold"){
-	ULTRA_hold_timer -= logic_time;
-	if(!heavy_attack_hold || ULTRA_hold_timer <= 0){
-		action = "ULTRA";
+if(is_holding_ULTRA){
+	ULTRA_hold_charge += logic_time;
+	meter -= 50/(ULTRA_hold_max);
+	
+	if(!heavy_attack_hold || ULTRA_hold_charge >= ULTRA_hold_max){
+		is_holding_ULTRA = false;
 		action_alarm = 4;
 	}
 }

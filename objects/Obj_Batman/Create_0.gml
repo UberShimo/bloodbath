@@ -175,6 +175,7 @@ action_trigger = function(){
 	}
 	// Special moves
 	else if(action == "Pitch"){
+		action = "Pitched";
 		ball = instance_create_depth(x+(12*image_xscale), y-6, 0, Obj_Batman_Baseball);
 		ball.initiate(self);
 		ball.h_velocity = 0.8*image_xscale;
@@ -190,6 +191,7 @@ action_trigger = function(){
 		recover_alarm = recovery_frames_pitch;
 	}
 	else if(action == "Curve Pitch"){
+		action = "Curve Pitched";
 		ball = instance_create_depth(x+(12*image_xscale), y-6, 0, Obj_Batman_Baseball);
 		ball.initiate(self);
 		ball.h_velocity = 3*image_xscale;
@@ -231,6 +233,7 @@ action_trigger = function(){
 	}
 	// Meter moves
 	else if(action == "Superball"){
+		action = "Superballed";
 		ball = instance_create_depth(x+(12*image_xscale), y-6, 0, Obj_Batman_Superball);
 		ball.initiate(self);
 		ball.h_velocity = 1*image_xscale;
@@ -245,6 +248,7 @@ action_trigger = function(){
 		recover_alarm = recovery_frames_pitch;
 	}
 	else if(action == "Curve Superball"){
+		action = "Curve Superballed";
 		ball = instance_create_depth(x+(12*image_xscale), y-6, 0, Obj_Batman_Superball);
 		ball.initiate(self);
 		ball.h_velocity = 3*image_xscale;

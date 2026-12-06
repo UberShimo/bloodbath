@@ -1,6 +1,6 @@
 event_inherited();
 
-damage = 50;
+damage = 40;
 hit_stun = global.heavy_hitstun;
 hit_push = 4;
 freeze_duration = global.heavy_freeze_duration;

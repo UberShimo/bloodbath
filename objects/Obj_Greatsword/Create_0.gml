@@ -95,9 +95,10 @@ recovery_frames_ULTRA = generate_sprite_frames(Spr_Greatsword_ULTRA_recovery);
 move_list = Greatsword_Move_List;
 pillar_distance = 0;
 earth_parry_success = false;
-ULTRA_hold_max = 60;
-ULTRA_hold_timer = 0;
+ULTRA_hold_max = generate_sprite_frames(Spr_Greatsword_ULTRA_hold)-4; // -4 since you add 4 frames when activating action_alarm
+ULTRA_hold_charge = 0;
 is_holding_ULTRA = false;
+is_initiating_ULTRA = false;
 
 
 action_trigger = function(){
@@ -296,20 +297,20 @@ action_trigger = function(){
 		reset_physics();
 	}
 	else if(action == "ULTRA"){
-		if(heavy_attack_hold && !is_holding_ULTRA){
-			action = "ULTRA Hold";
+		if(heavy_attack_hold && !is_holding_ULTRA && is_initiating_ULTRA){
 			sprite_index = Spr_Greatsword_ULTRA_hold;
+			image_index = 0;
 			is_holding_ULTRA = true;
+			is_initiating_ULTRA = false;
 			
-			action_alarm = ULTRA_hold_max+4; // Action alarm needs to be something
+			action_alarm = ULTRA_hold_max; // Action alarm needs to be something
 		}
 		else{
-			meter -= 50;
-			
-			blink_h(12*image_xscale);
+			blink_h(18*image_xscale);
 			
 			attack = instance_create_depth(x, y, 0, Obj_Greatsword_ULTRA_hitbox);
 			attack.initiate(self);
+			attack.damage *= 1+(ULTRA_hold_charge/ULTRA_hold_max)*2;
 		
 			sprite_index = Spr_Greatsword_ULTRA_recovery;
 			image_index = 0;

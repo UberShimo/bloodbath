@@ -11,4 +11,4 @@ button_input = Spr_M_M;
 image = Spr_Greatsword_Wavekick_startup;
 frame = 2;
 
-meter_cost = 20;
+meter_cost = 15;
