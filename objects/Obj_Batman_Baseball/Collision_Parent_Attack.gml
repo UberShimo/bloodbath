@@ -57,15 +57,15 @@ if(!other.is_projectile && other.hit_stun > 0 && ds_list_find_index(hitbox_list,
 	
 	other.spawner.can_cancel = true;
 	
-	// Freeze time
+	// Freeze time. Duration halved on ball hits...
 	if(other.freeze_duration > 0){
 		object_time = other.freeze_amount;
-		time_reset_alarm = other.freeze_duration;
+		time_reset_alarm = other.freeze_duration/2;
 		other.object_time = other.freeze_amount;
-		other.time_reset_alarm = other.freeze_duration;
+		other.time_reset_alarm = other.freeze_duration/2;
 		if(!other.is_projectile){
 			other.spawner.object_time = other.freeze_amount;
-			other.spawner.time_reset_alarm = other.freeze_duration;
+			other.spawner.time_reset_alarm = other.freeze_duration/2;
 		}
 	}
 	

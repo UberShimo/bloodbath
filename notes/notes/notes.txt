@@ -1,4 +1,5 @@
 TODO{
+	REMOVE TAB DEBUG FUNCTION BEFORE ITS TOO LATE!
 	
 	Online...
 	Med hjälp av AI!?
@@ -26,6 +27,8 @@ TODO{
 }
 
 PATCH NOTES:
+Lucas balls work slightly differently.
+Williams ULTRA reworked.
 
 DOOM MODE (Roguelike){
 	Includes 8 stages.

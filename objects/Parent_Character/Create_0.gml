@@ -453,6 +453,39 @@ read_input = function(){
 		start_hold = keyboard_check(ds_map_find_value(map, "start"));
 		// Select
 		select_hold =  keyboard_check(ds_map_find_value(map, "select"));
+		
+		#region Poses
+		if(select_hold && right_hold){
+			rs_right = true;
+		}
+		else{
+			rs_right = false;
+		}
+		if(select_hold && left_hold){
+			rs_left = true;
+		}
+		else{
+			rs_left = false;
+		}
+		if(select_hold && down_hold){
+			rs_down = true;
+		}
+		else{
+			rs_down = false;
+		}
+		if(select_hold && up_hold){
+			rs_up = true;
+		}
+		else{
+			rs_up = false;
+		}
+		// Remove some inputs while holding select
+		if(select_hold){
+			forward_hold = false;
+			backward_hold = false;
+			down_hold = false;
+		}
+		#endregion
 		#endregion
 	}
 	else{ // Controller
@@ -588,7 +621,7 @@ read_input = function(){
 		// Select
 		select_hold = gamepad_button_check(controller_index, ds_map_find_value(map, "select"));
 	
-		// Right stick input
+		// Right stick input (Poses)
 		rs_up = gamepad_axis_value(controller_index, gp_axisrv) < -0.5;
 		rs_down = gamepad_axis_value(controller_index, gp_axisrv) > 0.5;
 		rs_right = gamepad_axis_value(controller_index, gp_axisrh) > 0.5;

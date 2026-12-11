@@ -115,9 +115,9 @@ ds_map_add(global.k2_bindings, "light attack", vk_numpad1);
 ds_map_add(global.k2_bindings, "medium attack", vk_numpad2);
 ds_map_add(global.k2_bindings, "heavy attack", vk_numpad3);
 ds_map_add(global.k2_bindings, "start", vk_enter);
-ds_map_add(global.k2_bindings, "select", vk_backspace);
-ds_map_add(global.k2_bindings, "no cancel", vk_numpad4);
-ds_map_add(global.k2_bindings, "faceback", vk_numpad7);
+ds_map_add(global.k2_bindings, "select", vk_numpad9);
+ds_map_add(global.k2_bindings, "no cancel", vk_numpad5);
+ds_map_add(global.k2_bindings, "faceback", vk_numpad4);
 // Controllers
 for(i = 0; i < 8; i++){
 	ds_map_add(global.controller_bindings[i], "left", gp_padl);
